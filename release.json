@@ -1,0 +1,22 @@
+{
+  "family": "WAAKU Hand",
+  "version": "0.100",
+  "stage": "preview",
+  "license": "OFL-1.1",
+  "files": {
+    "WAAKUHandExtBNarrow-Regular.ttf": "c94c0db9d4e02a7771072718a8f29911fedbb79338fed2290fb699b101ac4405",
+    "WAAKUHandExtBWide-Regular.ttf": "596c7a6de6b1382dba4f820d7982c2ba18e1e31689c9448b58ca024a840f25af",
+    "WAAKUHandExtCJNarrow-Regular.ttf": "03a6acc1c18e768fbf50230c313cfbffe7555a20eecc4869d248be4bad9f7edf",
+    "WAAKUHandExtCJWide-Regular.ttf": "3216e47845141276ee53dbc4fead9e0b0f4aab9febfb946f4855be2a06392c71",
+    "WAAKUHandNarrow-Regular.ttf": "0bb8f28205fa4e3a7bbf64dcc5706075eadafe41149e98592b3315468afefc35",
+    "WAAKUHandWide-Regular.ttf": "f3128f6798b49e385b91e4d72ce65a5b11441d8330b53c183b15d8ed56616935",
+    "Wide.png": "48b08686866e3047a8abe8ec9638d976a78ea52dd9039ce30e984fbd0561f569",
+    "Narrow.png": "975058cb4a8d5815e9ec05b0338df9d40fc83053eedf61bb22b954608bab5af9",
+    "OFL.txt": "08e8b550228e0a89ddeac86ac42850ba132cdb2f93d72b5c25eabc895a0423dd",
+    "Upstream.txt": "5b8e76d1b2505cb88dfc1c3e9695be1edad6d88923c3033925bb327c7978be38",
+    "index.html": "3801e3495a840097ac862024aeab6d6fcae666c7897bd8894e7153e049e3e38f",
+    "Coverage.csv": "38969c0561a09744960686f8e5465f7cf054c71e47d703883bce67bc6eefdcfb",
+    "CoverageExtB.csv": "7413e9ffa60514a5e42151287a620c3e51d5c7dd41a4b136fb38b54ab6a43602",
+    "CoverageExtCJ.csv": "b1f66902611160e9b2b62b202dff0ed8f1053384443910cd4e9807d6a784cf66"
+  }
+}

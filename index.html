@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WAAKU Hand 0.100 · 手寫體試打</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf8f0;color:#26251e;font:16px/1.65 system-ui,sans-serif}
+main{width:min(1060px,92vw);margin:4vh auto}header,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header{justify-content:space-between;border-bottom:2px solid #19544e;padding-bottom:14px}header b{font-size:23px;color:#19544e}a{color:#14564f}
+h1{font-size:clamp(25px,4vw,40px);margin:28px 0 12px}textarea{font:inherit;display:block;border-radius:10px;border:1px solid #aea998;width:100%;min-height:100px;padding:14px;background:white;color:inherit}
+button{background:#fffaf2;border:1px solid #19544e;border-radius:24px;padding:7px 14px;font:inherit;cursor:pointer;color:#19544e}
+nav{margin:14px 0 24px}input{accent-color:#19544e;vertical-align:middle}article{border-top:1px solid #b7b4a5;padding:16px 0}small{display:block;font:600 14px system-ui;color:#19544e;margin-bottom:8px}
+figure{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--size,46px);line-height:1.48;font-synthesis:none}
+footer{border-top:2px solid #19544e;padding:16px 0}#status{color:#963e2e;font-size:15px}label{display:flex;align-items:center;gap:6px}
+@media(max-width:600px){nav{gap:6px}button{font-size:14px;padding:6px 10px}}
+</style>
+<main><header><b>WAAKU Hand</b><span>手寫體　0.100 預覽版</span></header>
+<h1>今天寫點什麼？</h1>
+<textarea id="text" aria-label="試打文字" spellcheck="false">早安，林先生。今天也辛苦了！
+明天見。 See you tomorrow.</textarea>
+<nav><button>繁簡中文</button><button>English</button><button>日本語</button><button>한국어</button><button>姓名與符號</button><label>字級 <input type="range" id="size" min="16" max="90" value="46"><output id="px">46</output> px</label></nav>
+<p id="status" role="status"></p>
+<article><small>寬版　Wide</small><figure id="wide"></figure></article>
+<article><small>窄版　Narrow</small><figure id="narrow"></figure></article>
+<p>常用字請選主冊。罕用漢字由擴充冊接續顯示。以自繪筆畫配合開源字形推繪，尚未逐字精校。</p>
+<footer><a href="WAAKUHandWide-Regular.ttf" download>寬版主冊 ↓</a><a href="WAAKUHandNarrow-Regular.ttf" download>窄版主冊 ↓</a><a href="OFL.txt">OFL 1.1</a><a href="https://waaku.jc-factory.net/">JC.WAAKU 首頁 ↗</a></footer></main>
+<script>
+const ranges={"":[[32,126],[161,169],[171,172],[174,180],[182,185],[187,187],[191,191],[215,215],[224,225],[232,234],[236,237],[242,243],[247,247],[249,250],[252,252],[257,257],[275,275],[283,283],[299,299],[333,333],[363,363],[462,462],[464,464],[466,466],[468,468],[470,470],[472,472],[474,474],[476,476],[711,711],[713,715],[717,717],[937,937],[956,956],[8208,8231],[8240,8286],[8352,8383],[8448,8449],[8451,8454],[8456,8457],[8468,8468],[8470,8472],[8478,8483],[8485,8485],[8487,8487],[8489,8489],[8491,8491],[8494,8494],[8506,8507],[8512,8516],[8522,8525],[8527,8527],[8544,8555],[8592,8959],[9312,9988],[9990,9993],[9995,10023],[10025,10059],[10061,10061],[10063,10067],[10070,10101],[10132,10132],[10136,10159],[10161,10174],[12288,12329],[12336,12336],[12342,12343],[12350,12351],[12353,12438],[12443,12446],[12448,12542],[12549,12585],[12593,12643],[12688,12689],[12694,12703],[12736,12771],[12800,12830],[12832,19903],[19968,40959],[44032,55203],[63744,64109],[64112,64217],[65040,65049],[65072,65106],[65108,65126],[65128,65131],[65281,65439],[65504,65510],[65512,65518],[127245,127376],[127387,127405],[127488,127488],[127504,127513],[127515,127534],[127536,127537],[127547,127547],[127552,127560],[134047,134047],[134071,134071],[194560,195101]],"ExtB":[[32,32],[12288,12288],[131072,134046],[134048,134070],[134072,173791]],"ExtCJ":[[32,32],[12288,12288],[173824,178206],[178208,183981],[183984,191456],[191472,192093],[196608,201546],[201552,210041]]};
+const field=document.querySelector('#text'),statusLine=document.querySelector('#status'),sizeField=document.querySelector('#size');
+const examples=['今天寫點什麼？手寫的溫度。\n今天写点什么？手写的温度。','WAAKU Hand 0123456789\nA little note for you.','東京駅で会いましょう。\n明日もいい一日になりますように。','안녕하세요. 반갑습니다!\n오늘도 좋은 하루 보내세요.','林 𠮷 﨑 𠀀 𪜀　㍿ ㈱ ㋿ ① ② ③'];
+const styles=document.createElement('style');
+for(const width of ['Wide','Narrow']){
+for(const key of Object.keys(ranges))styles.textContent+='@font-face{font-family:Hand'+width+(key||'Main')+';src:url("./WAAKUHand'+key+width+'-Regular.ttf") format("truetype");font-display:swap}';
+document.getElementById(width.toLowerCase()).style.fontFamily=['Main','ExtB','ExtCJ'].map(k=>'Hand'+width+k).join(',');
+}
+document.head.append(styles);
+let version=0;
+async function draw(){
+ const id=++version, chars=[...new Set(field.value)],missing=[],used=new Map();
+ for(const c of chars){
+  if('\n\r\t'.includes(c))continue;
+  const n=c.codePointAt(0),k=Object.keys(ranges).find(t=>ranges[t].some(([a,b])=>a<=n&&n<=b));
+  if(k===undefined)missing.push(c+' U+'+n.toString(16).toUpperCase());else used.set(k||'Main',c);
+ }
+ for(const node of document.querySelectorAll('figure'))node.textContent=field.value;
+ statusLine.textContent='讀取字型中…';
+ try{
+ const faces=await Promise.all([...used].flatMap(([k,c])=>['Wide','Narrow'].map(w=>document.fonts.load('32px Hand'+w+k,c))));
+ if(faces.some(f=>!f.length))throw Error();
+ if(version===id)statusLine.textContent=missing.length?'未收錄，可能顯示系統字型：'+missing.join('、'):'';
+ }catch(e){if(version===id)statusLine.textContent='未能載入字型，請確認六份 TTF 與本頁放在一起。';}
+}
+field.oninput=draw;document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{field.value=examples[i];draw()});
+sizeField.oninput=()=>{document.documentElement.style.setProperty('--size',sizeField.value+'px');document.querySelector('#px').textContent=sizeField.value};draw();
+</script></html>
